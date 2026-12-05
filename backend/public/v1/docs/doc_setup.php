@@ -8,7 +8,14 @@ use OpenApi\Attributes as OA;
     description: 'REST API for the OnlineBookstore application.',
     version: '1.0.0'
 )]
+#[OA\OpenApi(security: [['bearerAuth' => []]])]
 #[OA\Server(url: API_BASE_URL, description: 'Current server')]
+#[OA\SecurityScheme(
+    securityScheme: 'bearerAuth',
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT'
+)]
 #[OA\Schema(
     schema: 'Error',
     required: ['status', 'error'],
@@ -57,13 +64,35 @@ use OpenApi\Attributes as OA;
     required: ['full_name', 'email'],
     properties: [
         new OA\Property(property: 'full_name', type: 'string', maxLength: 120, example: 'Demo Reader'),
-        new OA\Property(property: 'email', type: 'string', format: 'email', maxLength: 255, example: 'reader@example.com')
+        new OA\Property(property: 'email', type: 'string', format: 'email', maxLength: 255, example: 'reader@example.com'),
+        new OA\Property(property: 'role', type: 'string', enum: ['customer', 'admin'], example: 'customer')
+    ]
+)]
+#[OA\Schema(
+    schema: 'UserCreateInput',
+    required: ['full_name', 'email', 'password', 'role'],
+    properties: [
+        new OA\Property(property: 'full_name', type: 'string', maxLength: 120),
+        new OA\Property(property: 'email', type: 'string', format: 'email', maxLength: 255),
+        new OA\Property(property: 'password', type: 'string', format: 'password', minLength: 8),
+        new OA\Property(property: 'role', type: 'string', enum: ['customer', 'admin'])
+    ]
+)]
+#[OA\Schema(
+    schema: 'ProfileInput',
+    required: ['full_name', 'email'],
+    properties: [
+        new OA\Property(property: 'full_name', type: 'string', maxLength: 120),
+        new OA\Property(property: 'email', type: 'string', format: 'email', maxLength: 255)
     ]
 )]
 #[OA\Schema(
     schema: 'User',
     allOf: [new OA\Schema(ref: '#/components/schemas/UserInput')],
-    properties: [new OA\Property(property: 'user_id', type: 'integer', example: 1)]
+    properties: [
+        new OA\Property(property: 'user_id', type: 'integer', example: 1),
+        new OA\Property(property: 'role', type: 'string', enum: ['customer', 'admin'], example: 'customer')
+    ]
 )]
 #[OA\Schema(
     schema: 'OrderItemInput',

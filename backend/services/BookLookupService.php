@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../utils/exceptions.php';
 require_once __DIR__ . '/../utils/Validator.php';
+require_once __DIR__ . '/../middleware/Logger.php';
 
 final class BookLookupService
 {
@@ -12,6 +13,7 @@ final class BookLookupService
     public function search(string $query): array
     {
         $query = Validator::text($query, 'query', 2, 120);
+        $startedAt = microtime(true);
         $baseUrl = method_exists(Config::class, 'OPEN_LIBRARY_SEARCH_URL')
             ? Config::OPEN_LIBRARY_SEARCH_URL()
             : 'https://openlibrary.org/search.json';
@@ -70,12 +72,17 @@ final class BookLookupService
             ];
         }
 
+        Logger::info('Open Library search completed', [
+            'query' => $query,
+            'result_count' => count($books),
+            'duration_ms' => round((microtime(true) - $startedAt) * 1000, 2),
+        ]);
         return ['query' => $query, 'results' => $books];
     }
 
     private function logFailure(string $reason, string $curlError = '', int $statusCode = 0): void
     {
         $details = trim(implode(' ', array_filter([$reason, $curlError, $statusCode > 0 ? "HTTP $statusCode" : ''])));
-        error_log('Open Library: ' . $details . PHP_EOL, 3, __DIR__ . '/../logs/error.log');
+        Logger::error('Open Library request failed', ['details' => $details]);
     }
 }

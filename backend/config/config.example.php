@@ -37,4 +37,14 @@ final class Config
     {
         return 5;
     }
+
+    public static function JWT_SECRET(): string
+    {
+        return 'replace-this-with-a-random-secret-at-least-32-characters';
+    }
+
+    public static function JWT_EXPIRATION(): int
+    {
+        return 3600;
+    }
 }

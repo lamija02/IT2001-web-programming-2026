@@ -14,8 +14,15 @@ if (!is_file(__DIR__ . '/config/config.php')) {
 }
 
 require __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/utils/exceptions.php';
 require_once __DIR__ . '/utils/RequestData.php';
+require_once __DIR__ . '/middleware/Logger.php';
+require_once __DIR__ . '/middleware/AuthMiddleware.php';
+require_once __DIR__ . '/middleware/RoleMiddleware.php';
+require_once __DIR__ . '/middleware/ErrorMiddleware.php';
+require_once __DIR__ . '/middleware/RequestLogMiddleware.php';
+require_once __DIR__ . '/services/AuthService.php';
 require_once __DIR__ . '/services/CategoryService.php';
 require_once __DIR__ . '/services/BookService.php';
 require_once __DIR__ . '/services/UserService.php';
@@ -25,6 +32,7 @@ require_once __DIR__ . '/services/BookLookupService.php';
 require_once __DIR__ . '/services/DashboardService.php';
 
 Flight::register('category_service', 'CategoryService');
+Flight::register('auth_service', 'AuthService');
 Flight::register('book_service', 'BookService');
 Flight::register('user_service', 'UserService');
 Flight::register('order_service', 'OrderService');
@@ -32,42 +40,9 @@ Flight::register('order_item_service', 'OrderItemService');
 Flight::register('book_lookup_service', 'BookLookupService');
 Flight::register('dashboard_service', 'DashboardService');
 
-Flight::map('error', function (Throwable $exception): void {
-    if ($exception instanceof HttpException) {
-        $status = $exception->getStatusCode();
-        $message = $exception->getMessage();
-    } else {
-        $status = 500;
-        $message = 'Something went wrong on the server. Please try again later.';
-        error_log((string) $exception . PHP_EOL, 3, __DIR__ . '/logs/error.log');
-    }
-
-    Flight::response()
-        ->clearBody()
-        ->status($status)
-        ->header('Content-Type', 'application/json')
-        ->write(json_encode(
-            ['status' => $status, 'error' => $message],
-            JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
-        ))
-        ->send();
-});
-
-Flight::map('notFound', function (): void {
-    $request = Flight::request();
-    $method = $request->method;
-    $url = strtok((string) $request->url, '?');
-
-    Flight::response()
-        ->clearBody()
-        ->status(404)
-        ->header('Content-Type', 'application/json')
-        ->write(json_encode([
-            'status' => 404,
-            'error' => "Endpoint $method $url does not exist.",
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE))
-        ->send();
-});
+ErrorMiddleware::register();
+RequestLogMiddleware::register();
+Flight::before('start', [AuthMiddleware::class, 'handle']);
 
 Flight::route('GET /', function (): void {
     Flight::json([
@@ -78,6 +53,7 @@ Flight::route('GET /', function (): void {
 });
 
 require_once __DIR__ . '/routes/CategoryRoutes.php';
+require_once __DIR__ . '/routes/AuthRoutes.php';
 require_once __DIR__ . '/routes/BookRoutes.php';
 require_once __DIR__ . '/routes/UserRoutes.php';
 require_once __DIR__ . '/routes/OrderRoutes.php';

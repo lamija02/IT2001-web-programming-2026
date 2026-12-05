@@ -6,6 +6,7 @@ use OpenApi\Attributes as OA;
 #[OA\Get(
     path: '/categories',
     tags: ['Categories'],
+    security: [],
     responses: [
         new OA\Response(response: 200, description: 'Category list', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Category'))),
         new OA\Response(response: 500, description: 'Server error', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
@@ -24,6 +25,7 @@ use OpenApi\Attributes as OA;
 #[OA\Get(
     path: '/categories/{id}',
     tags: ['Categories'],
+    security: [],
     parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer', minimum: 1))],
     responses: [
         new OA\Response(response: 200, description: 'Category found', content: new OA\JsonContent(ref: '#/components/schemas/Category')),

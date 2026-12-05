@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS users (
     user_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(120) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'customer',
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -59,8 +61,9 @@ CREATE TABLE IF NOT EXISTS order_items (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
-INSERT INTO users (user_id, full_name, email) VALUES
-    (1, 'Demo Reader', 'reader@example.com');
+INSERT INTO users (user_id, full_name, email, password_hash, role) VALUES
+    (1, 'Demo Reader', 'reader@example.com', '$2y$10$yd/D5QYGd2Gv5dUmZKGPJuQSKqm5arYajyvoFHy9jhnpzjynG.csS', 'customer'),
+    (2, 'Bookstore Admin', 'admin@example.com', '$2y$10$iNLti55W1In.g0DkiFpEpe0aTzMB3QhntzFfpljUNVEM52J7pC3xe', 'admin');
 
 INSERT INTO categories (category_id, name, description) VALUES
     (1, 'Classics', 'Classic books and enduring stories.'),

@@ -74,6 +74,34 @@ final class OrderService extends BaseService
         return $orders;
     }
 
+    public function getAllForUser(int $userId): array
+    {
+        $orders = $this->dao->getAllForUser($userId);
+        foreach ($orders as &$order) {
+            $order['items'] = $this->orderItemDao->getByOrderId((int) $order['order_id']);
+        }
+        unset($order);
+        return $orders;
+    }
+
+    public function getByIdForUser(int $id, int $userId): array
+    {
+        $order = $this->getById($id);
+        if ((int) $order['user_id'] !== $userId) {
+            throw new ForbiddenException('You do not have permission to access this order.');
+        }
+        return $order;
+    }
+
+    public function createForUser(int $userId, array $data): array
+    {
+        unset($data['user_id']);
+        $data['user_id'] = $userId;
+        unset($data['status']);
+        $data['status'] = 'pending';
+        return $this->create($data);
+    }
+
     public function getById(int $id): array
     {
         $order = parent::getById($id);

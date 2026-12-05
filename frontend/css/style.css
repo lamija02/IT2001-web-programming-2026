@@ -128,3 +128,27 @@ h3 { font-size: 17px; }
     .section-heading { align-items: start; }.section-heading .text-link { margin-top: 12px; white-space: nowrap; }.section-heading .button { min-height: 40px; padding: 0 12px; white-space: nowrap; }.category-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }.category-card { min-height: 88px; padding: 14px; }.api-feature { margin-top: 43px; padding: 22px; align-items: start; flex-direction: column; }.book-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 12px; }.cover-wrap { height: 195px; }.book-cover { width: 126px; height: 184px; }.detail-cover-area { min-height: 330px; }.detail-book-cover { width: 210px; height: 315px; }.category-list { grid-template-columns: repeat(2,minmax(0,1fr)); }.category-tile { min-height: 125px; padding: 18px; }.category-tile h2 { font-size: 21px; }
     .detail-layout { grid-template-columns: 1fr; gap: 26px; }.detail-cover-area { min-height: 330px; }.detail-cover-area .cover { width: 190px; height: 270px; }.detail-notes { flex-wrap: wrap; gap: 12px 18px; }.form-card { padding: 26px 21px; }.profile-layout { grid-template-columns: 1fr; gap: 14px; }.profile-menu { display: flex; overflow-x: auto; }.profile-menu a { white-space: nowrap; }.profile-content { padding: 20px; }.site-footer { flex-wrap: wrap; }.site-footer p { order: 3; flex-basis: 100%; }
 }
+.notice { margin: 1rem 0; padding: .85rem 1rem; border-radius: .5rem; background: #fae9e5; color: #71352a; }
+.notice[hidden] { display: none; }
+.notice.success { background: #e7f2e8; color: #28543a; }
+.cover-placeholder { display: grid; place-items: center; background: linear-gradient(145deg, #d7c5a5, #8c6544); color: #fffaf1; font-family: Georgia, serif; font-size: 3rem; }
+.detail-book-cover { width: min(100%, 20rem); aspect-ratio: 2 / 3; border-radius: .4rem; box-shadow: 0 1rem 2rem #2c201b24; }
+.cart-list, .order-card { display: grid; gap: 1rem; }
+.cart-row { display: grid; grid-template-columns: minmax(10rem, 1fr) 8rem auto 6rem; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid #e8e0d5; }
+.cart-row p, .order-card p { margin-bottom: 0; }
+.cart-row input { width: 4.5rem; padding: .5rem; }
+.cart-total { display: flex; justify-content: space-between; padding: 1rem 0; font-size: 1.15rem; }
+.order-card { padding: 1.25rem; margin: 1rem 0; border: 1px solid #e8e0d5; border-radius: .7rem; }
+.order-card > div { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.status-pill { padding: .2rem .65rem; border-radius: 2rem; background: #eee7dd; text-transform: capitalize; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.stat-card { padding: 1.1rem; border-radius: .6rem; background: #f4f0e9; text-transform: capitalize; }
+.stat-card strong { display: block; margin-top: .4rem; font-size: 1.7rem; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0 1.25rem; }
+.admin-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.admin-table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th, .admin-table td { padding: .7rem; text-align: left; border-bottom: 1px solid #e8e0d5; }
+.admin-table td { max-width: 20rem; overflow-wrap: anywhere; }
+[data-external-results] article { padding: .65rem 0; border-bottom: 1px solid #e8e0d5; }
+@media (max-width: 700px) { .cart-row { grid-template-columns: 1fr 1fr; } }

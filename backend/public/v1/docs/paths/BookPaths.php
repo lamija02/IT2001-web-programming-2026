@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 use OpenApi\Attributes as OA;
 
-#[OA\Get(path: '/books', tags: ['Books'], responses: [
+#[OA\Get(path: '/books', tags: ['Books'], security: [], responses: [
     new OA\Response(response: 200, description: 'Book list', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Book'))),
     new OA\Response(response: 500, description: 'Server error', content: new OA\JsonContent(ref: '#/components/schemas/Error'))
 ])]
@@ -20,6 +20,7 @@ use OpenApi\Attributes as OA;
 #[OA\Get(
     path: '/books/{id}',
     tags: ['Books'],
+    security: [],
     parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer', minimum: 1))],
     responses: [
         new OA\Response(response: 200, description: 'Book found', content: new OA\JsonContent(ref: '#/components/schemas/Book')),

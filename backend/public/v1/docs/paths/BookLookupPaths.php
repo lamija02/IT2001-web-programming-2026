@@ -6,6 +6,7 @@ use OpenApi\Attributes as OA;
 #[OA\Get(
     path: '/external/books',
     tags: ['External books'],
+    security: [],
     parameters: [
         new OA\Parameter(
             name: 'q',
