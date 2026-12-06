@@ -69,7 +69,16 @@ INSERT INTO categories (category_id, name, description) VALUES
     (1, 'Classics', 'Classic books and enduring stories.'),
     (2, 'Fantasy', 'Fantasy novels and imaginative worlds.'),
     (3, 'Mystery', 'Mystery and crime fiction.'),
-    (4, 'Historical Fiction', 'Fiction set in historical periods.');
+    (4, 'Historical Fiction', 'Fiction set in historical periods.'),
+    (5, 'New Arrivals', 'Recently added to the collection.'),
+    (6, 'Bestsellers', 'Popular books in the collection.'),
+    (7, 'Romance', 'Stories about love and relationships.'),
+    (8, 'Children''s', 'Books for younger readers.'),
+    (9, 'Cookbooks: Food & Drinks', 'Books about cooking, food, and drinks.'),
+    (10, 'Drama', 'Character-driven stories and dramatic fiction.'),
+    (11, 'History', 'Books about people and events from the past.'),
+    (12, 'True Crime', 'Nonfiction accounts of real criminal cases.'),
+    (13, 'Travel', 'Books about places, cultures, and journeys.');
 
 INSERT INTO books (book_id, title, author, description, price, rating, category_id) VALUES
     (1, 'The Little Prince', 'Antoine de Saint-Exupéry', 'A classic story about friendship and discovery.', 12.99, 4.34, 1),
