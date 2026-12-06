@@ -12,7 +12,15 @@ The database has five entities: users, books, categories, orders and order items
 
 ## Run locally
 
-1. Place the project under XAMPP's `htdocs` folder and start Apache and MySQL.
+1. Use the `milestone4` branch in XAMPP's `htdocs` folder. If the project is already cloned there, open PowerShell in the project folder and run:
+
+   ```sh
+   git fetch origin
+   git switch milestone4
+   git pull origin milestone4
+   ```
+
+   Then start Apache and MySQL. The API documentation link below is available only from this branch.
 2. For a new database, import `database/online_bookstore.sql` with phpMyAdmin. If continuing an existing Milestone 3 database, run `database/migrations/004_authentication.sql` and `database/migrations/005_restore_catalog.sql` once each.
 3. Copy `backend/config/config.example.php` to `backend/config/config.php`, set the database credentials, and replace the sample JWT secret with a private random value. The local `config.php` is ignored by Git.
 4. Install the backend dependencies from the `backend/` folder:
