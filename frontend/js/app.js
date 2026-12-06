@@ -11,6 +11,29 @@ const basePath = window.location.pathname.replace(/frontend\/.*$/, '');
 const apiBase = `${window.location.origin}${basePath}backend/`;
 let books = [];
 let categories = [];
+const bookCovers = {
+    'A Tale of Two Cities': 'assets/covers/a-tale-of-two-cities.jpg',
+    'The Little Prince': 'assets/covers/the-little-prince.jpg',
+    'The Da Vinci Code': 'assets/covers/the-da-vinci-code.jpg',
+    'The Alchemist': 'assets/covers/the-alchemist.jpg',
+    'Harry Potter and the Chamber of Secrets': 'assets/covers/harry-potter-chamber-of-secrets-user.png',
+    'The Girl with the Dragon Tattoo': 'assets/covers/the-girl-with-the-dragon-tattoo.jpg',
+    'The Name of the Rose': 'assets/covers/the-name-of-the-rose.jpg',
+    'The Shadow of the Wind': 'assets/covers/the-shadow-of-the-wind-user.png',
+    'The Girl on the Train': 'assets/covers/the-girl-on-the-train.jpg',
+    'The Book Thief': 'assets/covers/the-book-thief.jpg',
+    'Slumdog Millionaire': 'assets/covers/slumdog-millionaire.jpg',
+    'The Great Gatsby': 'assets/covers/the-great-gatsby-goodreads.jpg',
+    'A Thousand Splendid Suns': 'assets/covers/a-thousand-splendid-suns-goodreads.jpg',
+    'The Stranger': 'assets/covers/the-stranger-goodreads.jpg',
+    'Pride and Prejudice': 'assets/covers/pride-and-prejudice-goodreads.jpg'
+};
+const featuredBookTitles = new Set([
+    'The Shadow of the Wind', 'A Thousand Splendid Suns', 'Slumdog Millionaire',
+    'The Book Thief', 'Harry Potter and the Chamber of Secrets', 'The Little Prince',
+    'The Girl with the Dragon Tattoo', 'A Tale of Two Cities', 'Pride and Prejudice',
+    'The Name of the Rose'
+]);
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -63,8 +86,9 @@ async function loadView(file) {
 }
 
 function bookCard(book) {
+    const cover = bookCovers[book.title];
     return `<article class="book-card">
-        <a class="cover-wrap" href="#book/${book.book_id}" aria-label="View ${escapeHtml(book.title)}"><div class="book-cover cover-placeholder">${escapeHtml(book.title.slice(0, 1))}</div></a>
+        <a class="cover-wrap" href="#book/${book.book_id}" aria-label="View ${escapeHtml(book.title)}">${cover ? `<img class="book-cover" src="${cover}" alt="Cover of ${escapeHtml(book.title)}">` : `<div class="book-cover cover-placeholder">${escapeHtml(book.title.slice(0, 1))}</div>`}</a>
         <a href="#book/${book.book_id}" class="book-title">${escapeHtml(book.title)}</a>
         <div class="book-author">${escapeHtml(book.author)}</div>
         <div class="book-meta"><span class="book-price">$${Number(book.price).toFixed(2)}</span><span class="rating">${book.rating ? `★ ${escapeHtml(book.rating)}` : 'New'}</span></div>
@@ -77,7 +101,11 @@ async function renderCollection(view) {
     const grid = document.querySelector('[data-book-grid]');
     if (grid) {
         const categoryId = new URLSearchParams(location.hash.split('?')[1] || '').get('category');
-        const listed = categoryId ? books.filter(book => Number(book.category_id) === Number(categoryId)) : books;
+        const listed = categoryId
+            ? books.filter(book => Number(book.category_id) === Number(categoryId))
+            : view === 'home'
+                ? books.filter(book => featuredBookTitles.has(book.title))
+                : books;
         grid.innerHTML = listed.map(bookCard).join('') || '<p>No books are available yet.</p>';
         const count = document.querySelector('[data-result-count]');
         if (count) count.textContent = `${listed.length} books`;
@@ -93,7 +121,10 @@ async function renderBook() {
     const id = Number(location.hash.split('/')[1]);
     const book = books.find(item => Number(item.book_id) === id);
     if (!book) throw new Error('This book could not be found.');
-    document.querySelector('[data-book-cover]').innerHTML = `<div class="detail-book-cover cover-placeholder">${escapeHtml(book.title.slice(0, 1))}</div>`;
+    const cover = bookCovers[book.title];
+    document.querySelector('[data-book-cover]').innerHTML = cover
+        ? `<img class="detail-book-cover" src="${cover}" alt="Cover of ${escapeHtml(book.title)}">`
+        : `<div class="detail-book-cover cover-placeholder">${escapeHtml(book.title.slice(0, 1))}</div>`;
     document.querySelector('[data-book-title]').textContent = book.title;
     document.querySelector('[data-book-author]').textContent = `by ${book.author}`;
     document.querySelector('[data-book-rating]').textContent = book.rating ? `★ ${book.rating} / 5` : 'New to the collection';

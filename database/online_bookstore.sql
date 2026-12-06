@@ -76,7 +76,17 @@ INSERT INTO books (book_id, title, author, description, price, rating, category_
     (2, 'Harry Potter and the Chamber of Secrets', 'J.K. Rowling', 'The second book in the Harry Potter series.', 19.99, 4.43, 2),
     (3, 'The Girl with the Dragon Tattoo', 'Stieg Larsson', 'A journalist and a hacker investigate a disappearance.', 17.99, 4.18, 3),
     (4, 'The Shadow of the Wind', 'Carlos Ruiz Zafón', 'A reader searches for the truth behind a forgotten author.', 16.99, 4.31, 4),
-    (5, 'A Tale of Two Cities', 'Charles Dickens', 'A historical novel set during the French Revolution.', 14.99, 3.88, 1);
+    (5, 'A Tale of Two Cities', 'Charles Dickens', 'A historical novel set during the French Revolution.', 14.99, 3.88, 1),
+    (6, 'The Da Vinci Code', 'Dan Brown', 'A symbologist follows a trail of clues hidden in works of art.', 18.99, 3.94, 3),
+    (7, 'The Alchemist', 'Paulo Coelho', 'A young shepherd travels in search of a treasure and a new path.', 15.99, 3.92, 1),
+    (8, 'The Name of the Rose', 'Umberto Eco', 'A monk investigates a series of mysterious events in an abbey.', 16.99, 4.14, 3),
+    (9, 'The Girl on the Train', 'Paula Hawkins', 'A commuter becomes involved in a mystery she has been watching.', 15.99, 3.96, 3),
+    (10, 'The Book Thief', 'Markus Zusak', 'A young girl finds comfort in books during wartime Germany.', 14.99, 4.39, 4),
+    (11, 'Slumdog Millionaire', 'Vikas Swarup', 'A young man reflects on the experiences behind a quiz show.', 15.99, 4.03, 4),
+    (12, 'The Great Gatsby', 'F. Scott Fitzgerald', 'A story of ambition and longing in 1920s New York.', 12.99, 3.93, 1),
+    (13, 'A Thousand Splendid Suns', 'Khaled Hosseini', 'Two women form a bond through decades of change in Afghanistan.', 17.99, 4.46, 4),
+    (14, 'The Stranger', 'Albert Camus', 'A quiet account of a man navigating an indifferent world.', 13.99, 4.03, 1),
+    (15, 'Pride and Prejudice', 'Jane Austen', 'Elizabeth Bennet weighs first impressions against what she learns.', 14.99, 4.30, 1);
 
 INSERT INTO orders (order_id, user_id, status, ordered_at) VALUES
     (1, 1, 'completed', '2026-10-20 12:00:00');
