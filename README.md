@@ -21,7 +21,7 @@ The database has five entities: users, books, categories, orders and order items
    composer install
    ```
 
-5. Open the website at [http://localhost:8080/IT2001-web-programming-2026/frontend/](http://localhost:8080/IT2001-web-programming-2026/frontend/) when Apache uses port 8080.
+5. Open the finished website at [http://localhost:8766/frontend/#home](http://localhost:8766/frontend/#home).
 
 For the PHP development server, run this from the project root after installing dependencies:
 
