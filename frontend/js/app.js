@@ -26,7 +26,10 @@ const bookCovers = {
     'The Great Gatsby': 'assets/covers/the-great-gatsby-goodreads.jpg',
     'A Thousand Splendid Suns': 'assets/covers/a-thousand-splendid-suns-goodreads.jpg',
     'The Stranger': 'assets/covers/the-stranger-goodreads.jpg',
-    'Pride and Prejudice': 'assets/covers/pride-and-prejudice-goodreads.jpg'
+    'Pride and Prejudice': 'assets/covers/pride-and-prejudice-goodreads.jpg',
+    'The Thursday Murder Club': 'assets/covers/the-thursday-murder-club.jpg',
+    'Joy of Cooking': 'assets/covers/joy-of-cooking.jpg',
+    'In Cold Blood': 'assets/covers/in-cold-blood.jpg'
 };
 const featuredBookTitles = new Set([
     'The Shadow of the Wind', 'A Thousand Splendid Suns', 'Slumdog Millionaire',

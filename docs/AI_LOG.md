@@ -19,8 +19,10 @@
 - Tool and task: OpenAI Codex (GPT-6) assisted with Milestone 4 implementation.
 - Prompt summary: Complete Milestone 4 using the supplied labs, requirements, completed milestones, and colleague project.
 - Result: Added JWT registration and login, role and ownership checks, request and error middleware and logs, API-connected frontend flows, administrator CRUD, OpenAPI updates, and migration and setup documentation. The student approved this entry without edits.
+- OpenAI Codex (GPT-6) populated all 13 categories with books, added three books with local cover images, updated the database seed, and added a migration for existing databases. Verified every category filter in the storefront and confirmed all 18 books have a mapped cover file.
 
 ### Where the AI was wrong
 
 - The first frontend route parser did not handle a category query in the hash, so filtered category links returned to the home page. This was found while reviewing navigation and fixed by parsing both slash and query separators.
 - The first administrator order table attempted to render nested order items as flat fields and also included them when editing the order. Comparing its data with the service response exposed the mismatch; the table now shows order fields only, and order items are managed from their own section.
+- The first browser check showed placeholder covers for the three added books because the page was using a cached copy of `app.js`. This was noticed visually and fixed by versioning the script URL.

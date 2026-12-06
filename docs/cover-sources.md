@@ -19,5 +19,8 @@ The cover files in `frontend/assets/covers/` are local images used by the static
 | A Thousand Splendid Suns | [Goodreads book page](https://www.goodreads.com/book/show/128029.A_Thousand_Splendid_Suns) |
 | The Stranger | [Goodreads book page](https://www.goodreads.com/book/show/49552.The_Stranger) |
 | Pride and Prejudice | [Goodreads book page](https://www.goodreads.com/book/show/1885.Pride_and_Prejudice) |
+| The Thursday Murder Club | [Open Library cover 10201431](https://covers.openlibrary.org/b/id/10201431-L.jpg) |
+| Joy of Cooking | [Open Library cover 475157](https://covers.openlibrary.org/b/id/475157-L.jpg) |
+| In Cold Blood | [Open Library cover 228066](https://covers.openlibrary.org/b/id/228066-L.jpg) |
 
 Displayed ratings are Goodreads ratings for the corresponding titles. Catalog prices are static sample values for the frontend. The Slumdog Millionaire cover uses the matching paperback edition image.
