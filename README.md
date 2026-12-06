@@ -21,7 +21,7 @@ The database has five entities: users, books, categories, orders and order items
    composer install
    ```
 
-5. Open the API documentation at `http://localhost:8080/IT2001-web-programming-2026/backend/public/v1/docs/` when Apache uses port 8080.
+5. Open the website at [http://localhost:8080/IT2001-web-programming-2026/frontend/](http://localhost:8080/IT2001-web-programming-2026/frontend/) when Apache uses port 8080.
 
 For the PHP development server, run this from the project root after installing dependencies:
 
