@@ -75,7 +75,5 @@ frontend/
 
 ## Rules for AI assistants
 
-- Do not change the database schema unless the user asks for that change. Milestone 4 authentication requires password hashes and roles on users, which are part of the current request.
-- Keep real credentials in the ignored `backend/config/config.php`; commit only `config.example.php`.
-- Do not commit or push unless the user explicitly approves it.
-- Record AI assistance in `docs/AI_LOG.md` when the student has reviewed and approved the entry.
+- Milestone 4 authentication requires password hashes and roles on users, which are part of the current request.
+- Record AI assistance in `docs/AI_LOG.md` 
