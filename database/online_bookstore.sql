@@ -114,7 +114,25 @@ INSERT INTO books (book_id, title, author, description, price, rating, category_
     (23, 'The Silent Patient', 'Alex Michaelides', 'A psychotherapist works to understand why a painter stopped speaking after a violent crime.', 16.99, NULL, 18),
     (24, 'The Book of Joy', 'Dalai Lama and Desmond Tutu', 'A conversation about finding joy while facing hardship.', 22.99, NULL, 19),
     (25, 'A Brief History of Time', 'Stephen Hawking', 'An accessible introduction to questions about the universe, time, and black holes.', 17.99, NULL, 20),
-    (26, 'Interpreter of Maladies', 'Jhumpa Lahiri', 'A collection of short stories about identity, displacement, and relationships.', 15.99, NULL, 21);
+    (26, 'Interpreter of Maladies', 'Jhumpa Lahiri', 'A collection of short stories about identity, displacement, and relationships.', 15.99, NULL, 21),
+    (27, 'The Hobbit', 'J.R.R. Tolkien', 'Bilbo Baggins is drawn into an unexpected journey with a company of dwarves.', 18.99, NULL, 2),
+    (28, 'Lessons in Chemistry', 'Bonnie Garmus', 'A chemist and single mother takes her knowledge to a television cooking show.', 18.99, NULL, 5),
+    (29, 'The Midnight Library', 'Matt Haig', 'Between life and death, Nora Seed explores lives she might have lived.', 17.99, NULL, 6),
+    (30, 'It Ends with Us', 'Colleen Hoover', 'Lily Bloom navigates a relationship shaped by love, memory, and difficult choices.', 16.99, NULL, 7),
+    (31, 'Matilda', 'Roald Dahl', 'A bright girl with a gift for learning finds her place among books and a kind teacher.', 12.99, NULL, 8),
+    (32, 'The Good Housekeeping Illustrated Cookbook', 'Editors of Good Housekeeping', 'A reference cookbook with illustrated techniques and recipes for home cooks.', 24.99, NULL, 9),
+    (33, 'Little Fires Everywhere', 'Celeste Ng', 'Two families become entangled when a fire reshapes a quiet Ohio town.', 16.99, NULL, 10),
+    (34, 'The Guns of August', 'Barbara W. Tuchman', 'A detailed account of the opening month of the First World War.', 18.99, NULL, 11),
+    (35, 'The Devil in the White City', 'Erik Larson', 'Stories of ambition and murder unfold around the 1893 Chicago World’s Fair.', 17.99, NULL, 12),
+    (36, 'Wild', 'Cheryl Strayed', 'After a personal loss, Cheryl Strayed hikes the Pacific Crest Trail alone.', 16.99, NULL, 13),
+    (37, 'Becoming', 'Michelle Obama', 'Michelle Obama reflects on her childhood, public service, and life in the White House.', 19.99, NULL, 14),
+    (38, 'Persepolis', 'Marjane Satrapi', 'A graphic memoir follows Marjane Satrapi’s childhood during the Iranian Revolution.', 17.99, NULL, 15),
+    (39, 'Because Internet', 'Gretchen McCulloch', 'A guide to how online communication is changing language.', 17.99, NULL, 16),
+    (40, 'The Sun and Her Flowers', 'Rupi Kaur', 'A poetry collection about growth, loss, and renewal.', 14.99, NULL, 17),
+    (41, 'Gone Girl', 'Gillian Flynn', 'A marriage becomes the center of a tense investigation after a disappearance.', 16.99, NULL, 18),
+    (42, 'The Art of Happiness', 'Dalai Lama and Howard C. Cutler', 'A conversation about finding happiness through reflection and everyday practice.', 18.99, NULL, 19),
+    (43, 'Cosmos', 'Carl Sagan', 'Carl Sagan explores the universe and humanity’s place within it.', 17.99, NULL, 20),
+    (44, 'Stories', 'Helen Garner', 'A selection of short fiction that observes ordinary lives and difficult choices.', 16.99, NULL, 21);
 
 INSERT INTO orders (order_id, user_id, status, ordered_at) VALUES
     (1, 1, 'completed', '2026-10-20 12:00:00');

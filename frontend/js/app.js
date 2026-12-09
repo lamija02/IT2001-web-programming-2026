@@ -30,14 +30,32 @@ const bookCovers = {
     'The Thursday Murder Club': 'assets/covers/the-thursday-murder-club.jpg',
     'Joy of Cooking': 'assets/covers/joy-of-cooking.jpg',
     'In Cold Blood': 'assets/covers/in-cold-blood.jpg',
-    'The Diary of a Young Girl': 'https://covers.openlibrary.org/b/isbn/0553296981-M.jpg?default=false',
-    'Maus': 'https://covers.openlibrary.org/b/isbn/0679406417-M.jpg?default=false',
-    'The Language Instinct': 'https://covers.openlibrary.org/b/isbn/9780061336461-M.jpg?default=false',
-    'Milk and Honey': 'https://covers.openlibrary.org/b/isbn/9781449474256-M.jpg?default=false',
-    'The Silent Patient': 'https://covers.openlibrary.org/b/isbn/9781432858643-M.jpg?default=false',
-    'The Book of Joy': 'https://covers.openlibrary.org/b/isbn/178633044X-M.jpg?default=false',
-    'A Brief History of Time': 'https://covers.openlibrary.org/b/isbn/9780553175219-M.jpg?default=false',
-    'Interpreter of Maladies': 'https://covers.openlibrary.org/b/isbn/9780395927205-M.jpg?default=false'
+    'The Diary of a Young Girl': 'assets/covers/the-diary-of-a-young-girl.jpg',
+    'Maus': 'assets/covers/maus.jpg',
+    'The Language Instinct': 'assets/covers/the-language-instinct.jpg',
+    'Milk and Honey': 'assets/covers/milk-and-honey.jpg',
+    'The Silent Patient': 'assets/covers/the-silent-patient.jpg',
+    'The Book of Joy': 'assets/covers/the-book-of-joy.jpg',
+    'A Brief History of Time': 'assets/covers/a-brief-history-of-time.jpg',
+    'Interpreter of Maladies': 'assets/covers/interpreter-of-maladies.jpg',
+    'The Hobbit': 'assets/covers/the-hobbit.jpg',
+    'Lessons in Chemistry': 'assets/covers/lessons-in-chemistry.jpg',
+    'The Midnight Library': 'assets/covers/the-midnight-library.jpg',
+    'It Ends with Us': 'assets/covers/it-ends-with-us.jpg',
+    'Matilda': 'assets/covers/matilda.jpg',
+    'The Good Housekeeping Illustrated Cookbook': 'assets/covers/good-housekeeping-cookbook.jpg',
+    'Little Fires Everywhere': 'assets/covers/little-fires-everywhere.jpg',
+    'The Guns of August': 'assets/covers/the-guns-of-august.jpg',
+    'The Devil in the White City': 'assets/covers/the-devil-in-the-white-city.jpg',
+    'Wild': 'assets/covers/wild.jpg',
+    'Becoming': 'assets/covers/becoming.jpg',
+    'Persepolis': 'assets/covers/persepolis.jpg',
+    'Because Internet': 'assets/covers/because-internet.jpg',
+    'The Sun and Her Flowers': 'assets/covers/the-sun-and-her-flowers.jpg',
+    'Gone Girl': 'assets/covers/gone-girl.jpg',
+    'The Art of Happiness': 'assets/covers/the-art-of-happiness.jpg',
+    'Cosmos': 'assets/covers/cosmos.jpg',
+    'Stories': 'assets/covers/stories-helen-garner.jpg'
 };
 const featuredBookTitles = new Set([
     'The Shadow of the Wind', 'A Thousand Splendid Suns', 'Slumdog Millionaire',
@@ -99,7 +117,7 @@ const notice = (message, kind = 'error') => {
 
 async function loadView(file) {
     if (!viewCache.has(file)) {
-        viewCache.set(file, fetch(`views/${file}?v=milestone4-categories`).then(response => {
+        viewCache.set(file, fetch(`views/${file}?v=milestone4-final-20261209-catalog`).then(response => {
             if (!response.ok) throw new Error('Page could not be loaded.');
             return response.text();
         }));
