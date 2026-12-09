@@ -29,4 +29,11 @@ final class OrderDao extends BaseDao
 
         return (int) $statement->fetchColumn();
     }
+
+    public function getAllForUser(int $userId): array
+    {
+        $statement = $this->connection->prepare('SELECT * FROM orders WHERE user_id = :user_id ORDER BY order_id');
+        $statement->execute(['user_id' => $userId]);
+        return $statement->fetchAll();
+    }
 }

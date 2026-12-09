@@ -1,6 +1,6 @@
 # OnlineBookstore project context
 
-OnlineBookstore is a bookstore web application for the IT Web Programming course. Milestone 1 provides the static frontend and Milestone 2 added the database and DAO layer. The active implementation is Milestone 3.
+OnlineBookstore is a bookstore web application for the IT Web Programming course. Milestones 1 through 3 established the frontend, database, DAO, services and REST API. Milestone 4 connects the frontend and adds authentication, authorization, middleware and request logging.
 
 ## Project
 
@@ -17,10 +17,14 @@ OnlineBookstore is a bookstore web application for the IT Web Programming course
 
 - Keep frontend and backend code separate.
 - The frontend is a single-page application. `frontend/index.html` loads views from `frontend/views/` and shared styles and scripts from `frontend/css/` and `frontend/js/`.
-- Keep the frontend static until a milestone requires backend integration.
+- The frontend calls the backend through HTTP and must not call PHP services or database code directly.
 - Backend requests follow routes, services, DAOs, then the database. DAOs contain SQL; services validate input and apply business rules; routes handle HTTP requests and responses.
 - Only services call DAOs. Keep SQL out of services and routes.
-- Milestone 3 adds the business logic and REST API layers, OpenAPI documentation, and an external API endpoint. Keep the existing frontend static until its milestone requires backend integration.
+- Milestone 4 uses a shared frontend request helper that sends JSON and attaches the JWT bearer token when a user is signed in.
+- Customer roles and account ownership are determined by the API from the verified token, never from client-supplied role or user ID values.
+- Customers can browse the catalogue, manage their profile and orders, and place orders. Administrators can manage all five entities and view the dashboard. Enforce these rules in backend middleware and services.
+- Keep password hashes out of API responses. Keep the JWT secret in ignored local configuration and retain a placeholder in `config.example.php`.
+- Request and error logging must not include passwords or tokens, and logging failures must not interrupt a request.
 - Use prepared statements for SQL values. Only fixed table names and allow-listed column names may be included in generated SQL.
 
 ## Folder structure
@@ -37,7 +41,7 @@ backend/
   config/
   dao/
   logs/
-  middleware/
+  middleware/ (JWT authentication, role checks, request logging, and JSON error handling)
 database/online_bookstore.sql
 docs/
   AI_LOG.md
@@ -71,6 +75,5 @@ frontend/
 
 ## Rules for AI assistants
 
-- Do not change the database schema unless the user asks for that change.
-- Keep real credentials in the ignored `backend/config/config.php`; commit only `config.example.php`.
-- Do not commit or push unless the user explicitly approves it.
+- Milestone 4 authentication requires password hashes and roles on users, which are part of the current request.
+- Record AI assistance in `docs/AI_LOG.md` 

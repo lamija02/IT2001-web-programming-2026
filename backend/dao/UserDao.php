@@ -7,7 +7,7 @@ final class UserDao extends BaseDao
 {
     public function __construct()
     {
-        parent::__construct('users', 'user_id', ['full_name', 'email']);
+        parent::__construct('users', 'user_id', ['full_name', 'email', 'password_hash', 'role']);
     }
 
     public function getByEmail(string $email): ?array
@@ -19,5 +19,20 @@ final class UserDao extends BaseDao
         $user = $statement->fetch();
 
         return $user === false ? null : $user;
+    }
+
+    public function createAccount(string $name, string $email, string $passwordHash, string $role): array
+    {
+        $statement = $this->connection->prepare(
+            'INSERT INTO users (full_name, email, password_hash, role) VALUES (:full_name, :email, :password_hash, :role)'
+        );
+        $statement->execute([
+            'full_name' => $name,
+            'email' => $email,
+            'password_hash' => $passwordHash,
+            'role' => $role,
+        ]);
+
+        return $this->getById((int) $this->connection->lastInsertId());
     }
 }

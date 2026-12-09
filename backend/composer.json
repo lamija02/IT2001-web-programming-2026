@@ -8,6 +8,7 @@
         "ext-mbstring": "*",
         "ext-pdo": "*",
         "ext-pdo_mysql": "*",
+        "firebase/php-jwt": "^7.0",
         "flightphp/core": "^3.19",
         "zircote/swagger-php": "^6.12"
     }

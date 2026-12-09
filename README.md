@@ -1,6 +1,6 @@
 # OnlineBookstore
 
-OnlineBookstore is a single-page bookstore application. The frontend is a static preview; the backend provides a PHP REST API backed by MySQL.
+OnlineBookstore is a single-page bookstore application. The frontend loads its catalogue and account data from a PHP REST API backed by MySQL.
 
 ## Project structure
 
@@ -8,13 +8,13 @@ OnlineBookstore is a single-page bookstore application. The frontend is a static
 - `backend/` contains the FlightPHP API, services, DAOs and OpenAPI documentation.
 - `database/online_bookstore.sql` creates and seeds the MySQL database.
 
-The database has five entities: users, books, categories, orders and order items. Orders are created with at least one item. The order service stores each item's unit price from the current book price and saves the order and its items in one transaction.
+The database has five entities: users, books, categories, orders and order items. A category can contain many books, and each book belongs to one category. A user can place many orders; each order belongs to one user and contains one or more order items. Each order item refers to one book, and a book can appear in many orders through order items. The order service stores each item's unit price from the current book price and saves the order and its items in one transaction.
 
 ## Run locally
 
 1. Place the project under XAMPP's `htdocs` folder and start Apache and MySQL.
-2. Import `database/online_bookstore.sql` once with phpMyAdmin.
-3. Copy `backend/config/config.example.php` to `backend/config/config.php` and set the database credentials there. The local `config.php` is ignored by Git.
+2. For a new database, import `database/online_bookstore.sql` with phpMyAdmin. If continuing a Milestone 3 database with migrations 004–007 already applied, run migrations 008, 009 and 010 once each. If migrations 008 and 009 have already been applied, run only `database/migrations/010_add_catalog_books.sql`.
+3. Copy `backend/config/config.example.php` to `backend/config/config.php`, set the database credentials, and replace the sample JWT secret with a private random value. The local `config.php` is ignored by Git.
 4. Install the backend dependencies from the `backend/` folder:
 
    ```sh
@@ -23,7 +23,7 @@ The database has five entities: users, books, categories, orders and order items
 
 5. Open the finished website at [http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4-final-20261209-catalog#home](http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4-final-20261209-catalog#home).
 
-For the PHP development server, run this from the project root after installing dependencies:
+For API-only development with PHP's built-in server, run this from the project root after installing dependencies:
 
 ```sh
 php -S localhost:8000 -t backend backend/index.php
@@ -35,24 +35,40 @@ The local API base URL is `http://localhost:8000/`. Its Swagger page is `/public
 
 | Method | Route | Purpose |
 | --- | --- | --- |
+| POST | `/auth/register` | Register a customer account |
+| POST | `/auth/login` | Sign in and receive a JWT |
+| GET, PUT | `/profile` | Read or update the signed-in user's account |
 | GET, POST | `/books` | List or create books |
 | GET, PUT, DELETE | `/books/{id}` | Read, update or delete a book |
 | GET, POST | `/categories` | List or create categories |
 | GET, PUT, DELETE | `/categories/{id}` | Read, update or delete a category |
-| GET, POST | `/users` | List or create users |
+| GET, POST | `/users` | List or create users (administrator) |
 | GET, PUT, DELETE | `/users/{id}` | Read, update or delete a user |
 | GET, POST | `/orders` | List orders or create an order with items |
 | GET, PUT, DELETE | `/orders/{id}` | Read, update or delete an order |
 | GET, POST | `/orders/{id}/items` | List or add items in an order |
-| GET | `/order-items` | List order items |
+| GET, POST | `/order-items` | List or create order items (administrator) |
 | GET, PUT, DELETE | `/order-items/{id}` | Read, update the quantity or delete an order item |
 | GET | `/dashboard` | Read bookstore totals |
 | GET | `/external/books?q=...` | Search Open Library for book information |
 
 Successful reads and updates return HTTP 200, creates return 201, validation errors return 400, missing records return 404, and external service failures return 503. Errors use a JSON object with `status` and `error` fields; unexpected server errors are recorded under `backend/logs/` and return a generic message.
 
-The Open Library search runs through the backend with a timeout. The route returns selected book details for a later frontend feature. The frontend remains static in Milestone 3; backend integration is scheduled for Milestone 4.
+The frontend requests use the same host as the API. A shared request helper sends JSON, attaches the bearer token, clears expired sessions, and displays API errors. Catalogue, categories, profile and orders are loaded from the API. The cart is kept in browser storage until checkout creates a server-side order.
 
-## Authentication
+## Accounts and access
 
-The API currently has no authentication or role checks. JWT authentication and authorization belong to a later milestone.
+The database seed includes these development accounts:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator | `admin@example.com` | `Admin123!` |
+| Customer | `reader@example.com` | `Reader123!` |
+
+Customers can register, browse, update their own profile, place orders, and view their own orders. Administrators can manage books, categories, users, orders and order items, and view the dashboard. The API verifies the role and order ownership for every protected request.
+
+The Open Library search runs through the backend with a timeout and displays returned book details in the frontend. Swagger documents the authentication routes and accepts a JWT bearer token for protected requests.
+
+## Authentication and logging
+
+The API uses JWT bearer tokens for authenticated requests. Passwords are stored as PHP password hashes. The API never returns password hashes and does not accept a role when a customer registers. Request details are written to `backend/logs/info.log`; failed requests and unexpected errors are also recorded in `backend/logs/error.log`. Log files are ignored by Git.

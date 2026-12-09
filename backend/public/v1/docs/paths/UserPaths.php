@@ -10,7 +10,7 @@ use OpenApi\Attributes as OA;
 #[OA\Post(
     path: '/users',
     tags: ['Users'],
-    requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/UserInput')),
+    requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/UserCreateInput')),
     responses: [
         new OA\Response(response: 201, description: 'User created', content: new OA\JsonContent(ref: '#/components/schemas/User')),
         new OA\Response(response: 400, description: 'Invalid user', content: new OA\JsonContent(ref: '#/components/schemas/Error'))

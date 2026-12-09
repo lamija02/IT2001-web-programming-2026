@@ -1,13 +1,18 @@
 # AI Log
 
-## Milestone 3
+## Milestone 4
 
 ### Tools and tasks
 
-- Prompt summary: use only the supplied documents and the linked project as a reference; implement only an initial part of Milestone 3
-- Student added a shared service base, HTTP exceptions, validation helpers and category rules with the DAO queries those rules need. This work is local and awaits Codex review.
+- Tool: OpenAI Codex (GPT-6)
+- Prompt summary: Work on Milestone 4 using the supplied requirements
+- Result: Added JWT registration and login, administrator CRUD, and setup documentation.
+- Tool: OpenAI Codex (GPT-6)
+- Prompt summary: Restore the Milestone 1 category order, add books to the category shelves, expand the all-books catalogue, and make the README link open the current storefront.
+- Result: Added 18 books and local covers so all 21 categories have at least two books, updated the database seed and migration, and refreshed the storefront cache version and README links. Verified 44 books, 21 categories, and all covers in XAMPP.
 
 ### Where the AI was wrong
 
-1. The initial branch plan used the existing `milestone2` branch as the base. GitHub showed it was six commits behind `main`, so the local `milestone3` branch was created from the current `main`. The remote branch was left unchanged.
-2. OrderService initially used the required-field validator for an array of order items, and transaction handling was initially placed in OrderDao. Student's review identified both issues; array validation was handled in the service, and transaction handling was moved to OrderService.
+- The first administrator order table attempted to render nested order items as flat fields and also included them when editing the order. Comparing its data with the service response exposed the mismatch; the table now shows order fields only, and order items are managed from their own section.
+- The first browser check showed placeholder covers for the three added books because the page was using a cached copy of `app.js`. This was noticed visually by the student and fixed by versioning the script URL.
+- The first cover URLs for books in the restored categories relied on Open Library, which returned HTTP 500 in the browser. A test ISBN also resolved to a different title's cover. Browser checks exposed both issues; the cover files are now local and the incorrect ISBN choice was replaced before adding the book.
