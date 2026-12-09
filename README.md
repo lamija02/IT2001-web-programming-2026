@@ -21,7 +21,7 @@ The database has five entities: users, books, categories, orders and order items
    composer install
    ```
 
-5. Open the finished website at [http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4#home](http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4#home).
+5. Open the finished website at [http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4-final-20261209-covers#home](http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4-final-20261209-covers#home).
 
 For the PHP development server, run this from the project root after installing dependencies:
 
