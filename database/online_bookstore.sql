@@ -78,7 +78,15 @@ INSERT INTO categories (category_id, name, description) VALUES
     (10, 'Drama', 'Character-driven stories and dramatic fiction.'),
     (11, 'History', 'Books about people and events from the past.'),
     (12, 'True Crime', 'Nonfiction accounts of real criminal cases.'),
-    (13, 'Travel', 'Books about places, cultures, and journeys.');
+    (13, 'Travel', 'Books about places, cultures, and journeys.'),
+    (14, 'Biographies', 'Lives and stories of remarkable people.'),
+    (15, 'Comics', 'Illustrated stories and graphic narratives.'),
+    (16, 'Languages & Linguistics', 'Books about language, words, and communication.'),
+    (17, 'Poetry', 'Poems and collections from a range of voices.'),
+    (18, 'Psychological', 'Stories that explore thought, memory, and motivation.'),
+    (19, 'Religion and Spirituality', 'Books on faith, reflection, and spiritual traditions.'),
+    (20, 'Science & Technology', 'Discoveries, inventions, and ideas about the world.'),
+    (21, 'Short Stories', 'Short fiction for a quick and thoughtful read.');
 
 INSERT INTO books (book_id, title, author, description, price, rating, category_id) VALUES
     (1, 'The Little Prince', 'Antoine de Saint-Exupéry', 'A classic story about friendship and discovery.', 12.99, 4.34, 8),
@@ -98,7 +106,15 @@ INSERT INTO books (book_id, title, author, description, price, rating, category_
     (15, 'Pride and Prejudice', 'Jane Austen', 'Elizabeth Bennet weighs first impressions against what she learns.', 14.99, 4.30, 7),
     (16, 'The Thursday Murder Club', 'Richard Osman', 'Four friends in a retirement village investigate a murder close to home.', 18.99, NULL, 5),
     (17, 'Joy of Cooking', 'Irma S. Rombauer, Marion Rombauer Becker, Ethan Becker, John Becker and Megan Scott', 'A long-running home cooking reference with recipes and guidance for cooks.', 24.99, NULL, 9),
-    (18, 'In Cold Blood', 'Truman Capote', 'A nonfiction account of the 1959 Clutter family murders in Kansas.', 15.99, NULL, 12);
+    (18, 'In Cold Blood', 'Truman Capote', 'A nonfiction account of the 1959 Clutter family murders in Kansas.', 15.99, NULL, 12),
+    (19, 'The Diary of a Young Girl', 'Anne Frank', 'The diary Anne Frank kept while her family hid during the Nazi occupation of the Netherlands.', 15.99, NULL, 14),
+    (20, 'Maus', 'Art Spiegelman', 'A graphic memoir about the Holocaust and the relationship between a father and son.', 21.99, NULL, 15),
+    (21, 'The Language Instinct', 'Steven Pinker', 'A popular science book about how humans acquire and use language.', 18.99, NULL, 16),
+    (22, 'Milk and Honey', 'Rupi Kaur', 'A poetry collection about love, loss, healing, and growth.', 14.99, NULL, 17),
+    (23, 'The Silent Patient', 'Alex Michaelides', 'A psychotherapist works to understand why a painter stopped speaking after a violent crime.', 16.99, NULL, 18),
+    (24, 'The Book of Joy', 'Dalai Lama and Desmond Tutu', 'A conversation about finding joy while facing hardship.', 22.99, NULL, 19),
+    (25, 'A Brief History of Time', 'Stephen Hawking', 'An accessible introduction to questions about the universe, time, and black holes.', 17.99, NULL, 20),
+    (26, 'Interpreter of Maladies', 'Jhumpa Lahiri', 'A collection of short stories about identity, displacement, and relationships.', 15.99, NULL, 21);
 
 INSERT INTO orders (order_id, user_id, status, ordered_at) VALUES
     (1, 1, 'completed', '2026-10-20 12:00:00');

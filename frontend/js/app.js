@@ -29,7 +29,15 @@ const bookCovers = {
     'Pride and Prejudice': 'assets/covers/pride-and-prejudice-goodreads.jpg',
     'The Thursday Murder Club': 'assets/covers/the-thursday-murder-club.jpg',
     'Joy of Cooking': 'assets/covers/joy-of-cooking.jpg',
-    'In Cold Blood': 'assets/covers/in-cold-blood.jpg'
+    'In Cold Blood': 'assets/covers/in-cold-blood.jpg',
+    'The Diary of a Young Girl': 'https://covers.openlibrary.org/b/isbn/0553296981-M.jpg?default=false',
+    'Maus': 'https://covers.openlibrary.org/b/isbn/0679406417-M.jpg?default=false',
+    'The Language Instinct': 'https://covers.openlibrary.org/b/isbn/9780061336461-M.jpg?default=false',
+    'Milk and Honey': 'https://covers.openlibrary.org/b/isbn/9781449474256-M.jpg?default=false',
+    'The Silent Patient': 'https://covers.openlibrary.org/b/isbn/9781432858643-M.jpg?default=false',
+    'The Book of Joy': 'https://covers.openlibrary.org/b/isbn/178633044X-M.jpg?default=false',
+    'A Brief History of Time': 'https://covers.openlibrary.org/b/isbn/9780553175219-M.jpg?default=false',
+    'Interpreter of Maladies': 'https://covers.openlibrary.org/b/isbn/9780395927205-M.jpg?default=false'
 };
 const featuredBookTitles = new Set([
     'The Shadow of the Wind', 'A Thousand Splendid Suns', 'Slumdog Millionaire',
@@ -37,6 +45,18 @@ const featuredBookTitles = new Set([
     'The Girl with the Dragon Tattoo', 'A Tale of Two Cities', 'Pride and Prejudice',
     'The Name of the Rose'
 ]);
+const categoryOrder = [
+    'New Arrivals', 'Bestsellers', 'Biographies', "Children's", 'Classics', 'Comics',
+    'Cookbooks: Food & Drinks', 'Drama', 'Fantasy', 'History', 'Historical Fiction',
+    'Languages & Linguistics', 'Mystery', 'Poetry', 'Psychological',
+    'Religion and Spirituality', 'Romance', 'Science & Technology', 'Short Stories',
+    'Travel', 'True Crime'
+];
+const homeCategoryOrder = [
+    'New Arrivals', 'Bestsellers', 'Classics', 'Fantasy', 'Mystery', 'Romance',
+    "Children's", 'Cookbooks: Food & Drinks', 'Drama', 'History', 'True Crime', 'Travel'
+];
+const categoryLabel = name => name === "Children's" ? 'Children’s' : name;
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -79,7 +99,7 @@ const notice = (message, kind = 'error') => {
 
 async function loadView(file) {
     if (!viewCache.has(file)) {
-        viewCache.set(file, fetch(`views/${file}`).then(response => {
+        viewCache.set(file, fetch(`views/${file}?v=milestone4-categories`).then(response => {
             if (!response.ok) throw new Error('Page could not be loaded.');
             return response.text();
         }));
@@ -113,10 +133,21 @@ async function renderCollection(view) {
         const count = document.querySelector('[data-result-count]');
         if (count) count.textContent = `${listed.length} books`;
     }
+    const categoryRanks = new Map(categoryOrder.map((name, index) => [name, index]));
+    const orderedCategories = [...categories].sort((first, second) =>
+        (categoryRanks.get(first.name) ?? Number.MAX_SAFE_INTEGER) -
+        (categoryRanks.get(second.name) ?? Number.MAX_SAFE_INTEGER) ||
+        Number(first.category_id) - Number(second.category_id)
+    );
     const strip = document.querySelector('.category-strip');
-    if (strip) strip.innerHTML = categories.map(category => `<a href="#catalog?category=${category.category_id}" class="category-card"><strong>${escapeHtml(category.name)}</strong><span>Browse the shelf ↗</span></a>`).join('');
+    if (strip) {
+        const featuredCategories = homeCategoryOrder
+            .map(name => orderedCategories.find(category => category.name === name))
+            .filter(Boolean);
+        strip.innerHTML = featuredCategories.map(category => `<a href="#catalog?category=${category.category_id}" class="category-card"><strong>${escapeHtml(categoryLabel(category.name))}</strong><span>Browse the shelf ↗</span></a>`).join('');
+    }
     const tiles = document.querySelector('.category-list');
-    if (tiles) tiles.innerHTML = categories.map(category => `<a class="category-tile" href="#catalog?category=${category.category_id}"><div><h2>${escapeHtml(category.name)}</h2><p>${escapeHtml(category.description || '')}</p></div><span>Browse the shelf ↗</span></a>`).join('');
+    if (tiles) tiles.innerHTML = orderedCategories.map(category => `<a class="category-tile" href="#catalog?category=${category.category_id}"><div><h2>${escapeHtml(categoryLabel(category.name))}</h2><p>${escapeHtml(category.description || '')}</p></div><span>Browse the shelf ↗</span></a>`).join('');
 }
 
 async function renderBook() {

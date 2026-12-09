@@ -13,7 +13,7 @@ The database has five entities: users, books, categories, orders and order items
 ## Run locally
 
 1. Place the project under XAMPP's `htdocs` folder and start Apache and MySQL.
-2. For a new database, import `database/online_bookstore.sql` with phpMyAdmin. If continuing an existing Milestone 3 database, run `database/migrations/004_authentication.sql`, `database/migrations/005_restore_catalog.sql`, `database/migrations/006_restore_categories.sql` and `database/migrations/007_populate_categories.sql` once each.
+2. For a new database, import `database/online_bookstore.sql` with phpMyAdmin. If continuing a Milestone 3 database with migrations 004–007 already applied, run `database/migrations/008_restore_milestone1_categories.sql` and `database/migrations/009_populate_milestone1_categories.sql` once each.
 3. Copy `backend/config/config.example.php` to `backend/config/config.php`, set the database credentials, and replace the sample JWT secret with a private random value. The local `config.php` is ignored by Git.
 4. Install the backend dependencies from the `backend/` folder:
 
@@ -21,7 +21,7 @@ The database has five entities: users, books, categories, orders and order items
    composer install
    ```
 
-5. Open the finished website at [http://localhost:8080/IT2001-web-programming-2026/frontend/#home](http://localhost:8080/IT2001-web-programming-2026/frontend/#home).
+5. Open the finished website at [http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4#home](http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4#home).
 
 For API-only development with PHP's built-in server, run this from the project root after installing dependencies:
 
