@@ -1,12 +1,7 @@
 <?php
 declare(strict_types=1);
 
-$configFile = __DIR__ . '/config.php';
-if (!is_file($configFile)) {
-    throw new RuntimeException('Database configuration is missing. Copy config.example.php to config.php.');
-}
-
-require_once $configFile;
+require_once __DIR__ . '/load-config.php';
 
 final class Database
 {

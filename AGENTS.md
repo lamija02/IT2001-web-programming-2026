@@ -50,12 +50,14 @@ frontend/
   assets/
   css/
   js/
+    controllers/
+    services/
   views/
 ```
 
 ## Frontend rules
 
-- Keep HTML views in `frontend/views/`, styles in `frontend/css/`, scripts in `frontend/js/`, and static assets in `frontend/assets/`.
+- Keep HTML views in `frontend/views/`, styles in `frontend/css/`, scripts in `frontend/js/`, and static assets in `frontend/assets/`. Keep SPA route selection in `app.js`, DOM and event handling in controllers, backend requests in frontend services through `RestClient`, and browser-side form rules in `validation.js`.
 - Keep SPA navigation and the existing visual style. Load each view template only once per browser session. Connect the frontend to the backend in Milestone 4.
 
 ## Backend rules

@@ -1,6 +1,7 @@
 backend/config/config.php
 backend/config/*.local.php
 .env
+backend/.env
 
 backend/logs/*
 !backend/logs/.gitkeep

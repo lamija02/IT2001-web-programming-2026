@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../dao/UserDao.php';
 require_once __DIR__ . '/../utils/Validator.php';
 require_once __DIR__ . '/../utils/exceptions.php';
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../config/load-config.php';
 require_once __DIR__ . '/../middleware/Logger.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -45,7 +45,11 @@ final class AuthService
     public function login(array $data): array
     {
         Validator::required($data, ['email', 'password']);
-        $email = strtolower(trim((string) $data['email']));
+        $email = strtolower(trim(Validator::email($data['email'])));
+        Validator::length($email, 'email', 1, 255);
+        if (!is_string($data['password']) || strlen($data['password']) > 72) {
+            throw new ValidationException('Password must contain no more than 72 characters.');
+        }
         $user = $this->users->getByEmail($email);
         if ($user === null || !password_verify((string) $data['password'], (string) $user['password_hash'])) {
             Logger::error('Login failed', ['email' => $email]);
