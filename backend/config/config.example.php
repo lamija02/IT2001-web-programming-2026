@@ -28,6 +28,11 @@ final class Config
         return self::value('DB_PASSWORD', '', true);
     }
 
+    public static function DB_SSL_CA(): string
+    {
+        return self::value('DB_SSL_CA', '');
+    }
+
     public static function OPEN_LIBRARY_SEARCH_URL(): string
     {
         return self::value('OPEN_LIBRARY_SEARCH_URL', 'https://openlibrary.org/search.json');
