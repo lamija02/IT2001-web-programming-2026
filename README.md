@@ -2,6 +2,17 @@
 
 OnlineBookstore is a single-page bookstore application. The frontend loads its catalogue and account data from a PHP REST API backed by MySQL.
 
+## Live application
+
+[Open OnlineBookstore](https://online-bookstore-milestone5.onrender.com/)
+
+The free Render service may take about a minute to respond after inactivity. The deployed application uses a hosted TiDB database through the MySQL protocol.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator | `admin@example.com` | `Admin123!` |
+| Customer | `reader@example.com` | `Reader123!` |
+
 ## Project structure
 
 - `frontend/` contains the HTML, CSS, JavaScript and book cover assets.
@@ -21,7 +32,7 @@ The database has five entities: users, books, categories, orders and order items
    composer install
    ```
 
-5. Open the finished website at [http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4-final-20261209-catalog#home](http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone4-final-20261209-catalog#home).
+5. Open the finished website at [http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone5#home](http://localhost:8080/IT2001-web-programming-2026/frontend/?v=milestone5#home).
 
 For API-only development with PHP's built-in server, run this from the project root after installing dependencies:
 
@@ -54,7 +65,9 @@ The local API base URL is `http://localhost:8000/`. Its Swagger page is `/public
 
 Successful reads and updates return HTTP 200, creates return 201, validation errors return 400, missing records return 404, and external service failures return 503. Errors use a JSON object with `status` and `error` fields; unexpected server errors are recorded under `backend/logs/` and return a generic message.
 
-The frontend requests use the same host as the API. A shared request helper sends JSON, attaches the bearer token, clears expired sessions, and displays API errors. Catalogue, categories, profile and orders are loaded from the API. The cart is kept in browser storage until checkout creates a server-side order.
+The frontend requests use the same host as the API. `frontend/js/app.js` routes between cached views, the storefront controller handles view updates and actions, and resource services call the shared `RestClient`. jQuery Validation checks each form before sending a request. The page is blocked while requests run and is released after success or failure. API text is escaped before it is inserted as HTML, and the backend adds security headers to responses. The cart is kept in browser storage until checkout creates a server-side order.
+
+For production deployment, use the environment variables and setup checklist in [docs/deployment.md](docs/deployment.md). The public site URL should be added here after the frontend and API have been deployed with the hosted database.
 
 ## Accounts and access
 
