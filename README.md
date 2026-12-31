@@ -2,6 +2,17 @@
 
 OnlineBookstore is a single-page bookstore application. The frontend loads its catalogue and account data from a PHP REST API backed by MySQL.
 
+## Live application
+
+[Open OnlineBookstore](https://online-bookstore-milestone5.onrender.com/)
+
+The free Render service may take about a minute to respond after inactivity. The deployed application uses a hosted TiDB database through the MySQL protocol.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator | `admin@example.com` | `Admin123!` |
+| Customer | `reader@example.com` | `Reader123!` |
+
 ## Project structure
 
 - `frontend/` contains the HTML, CSS, JavaScript and book cover assets.
